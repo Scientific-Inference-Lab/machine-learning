@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="light">
+  <title>Prediction Limits | Machine Learning | Pusan National University</title><meta name="description" content="Examine how representativeness, available information, and the difference between prediction and causation limit predictions."><link rel="canonical" href="https://scientific-inference-lab.github.io/machine-learning/27.%20machine-learning-strategy/prediction-limits.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Machine Learning"><meta property="og:title" content="Prediction Limits | Machine Learning | Pusan National University"><meta property="og:description" content="Examine how representativeness, available information, and the difference between prediction and causation limit predictions."><meta property="og:url" content="https://scientific-inference-lab.github.io/machine-learning/27.%20machine-learning-strategy/prediction-limits.html"><meta name="twitter:card" content="summary"><meta property="og:locale" content="ko_KR"><link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/pnu-theme.css">
+  <link rel="stylesheet" href="../assets/topic-visual-shell.css"><script src="../assets/topic-visual-shell.js" defer></script>
+<script data-analytics="ga4">if (location.hostname === "scientific-inference-lab.github.io") {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', "G-H8EZQ381WH", { content_group: "machine-learning", page_type: "topic" });
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-H8EZQ381WH';
+  document.head.appendChild(tag);
+}</script>
+</head>
+<body class="visual-topic">
+  <a class="skip-link" href="#main-content">본문으로 이동</a>
+  <header class="site-header"><div class="container header-inner"><a class="brand" href="../index.html" aria-label="기계학습개론 전체 주제"><img class="brand-signature" src="../assets/logo/pnu_signature.png" alt="부산대학교" width="154" height="39"><span class="brand-text">기계학습개론</span></a><div class="header-actions"><nav class="course-nav" aria-label="강의 자료"><a class="nav-tag lecture-pdf-link" href="../lecture/27.%20Machine%20Learning%20Strategy.pdf" aria-label="Machine Learning Strategy 강의 PDF">Machine Learning Strategy</a></nav><a class="lab-site-link" href="https://scientific-inference-lab.github.io/">Scientific Inference Lab</a></div></div></header>
+  <section class="hero topic-hero"><div class="container"><h1 class="page-title">Prediction Limits</h1><hr class="accent-rule"><p class="page-subtitle">예측의 한계는 자료의 대표성, 관측 가능한 정보, 예측과 인과의 차이에서 생긴다.</p></div></section>
+  <main id="main-content" class="page-body container">
+    <section class="topic-summary" aria-label="핵심 개념"><div class="summary-grid"><article class="summary-card"><strong>수집 편향과 집단별 성능</strong><span>집단별 표본 수가 달라지면 성능 추정의 불확실성도 달라진다.</span></article><article class="summary-card"><strong>관측 관계와 개입 결론</strong><span>관측 자료의 관계로 결과를 예측할 수는 있지만 값을 바꿨을 때의 효과는 별도 가정이나 실험 없이 확정할 수 없다.</span></article></div></section>
+    <section class="topic-example">
+      <header class="example-header"><h2 class="section-title">수집 편향과 집단별 성능</h2><p class="lead">두 수집 사례의 집단별 표본 수와 오류 추정치를 비교한다. 표본 수가 적다는 이유만으로 실제 오류율이 반드시 높다고 결론 내릴 수는 없다.</p></header>
+      <div class="visual-lab">
+        <div class="visual-controls visual-controls--single"><div class="control-field"><label for="state-1">자료 수집 조건</label><select id="state-1"><option value="0">두 집단을 고르게 수집</option><option value="1">한 집단이 부족함</option></select></div></div>
+        <figure class="visual-figure"><div class="visual-frame"><svg id="state-plot-1" class="topic-plot" viewBox="0 0 600 300" role="img" aria-labelledby="plot-title-1 plot-desc-1"><title id="plot-title-1">집단별 자료량과 오류</title><desc id="plot-desc-1">두 집단의 표본 수와 집단별 오류 추정의 차이</desc></svg></div><figcaption class="visual-caption">원 하나는 평가 관측 하나, ×는 오분류다. 아래 점은 오분류 수를 관측 수로 나눈 오류율이다. 세로선은 불확실성의 개념도이며 계산한 신뢰구간이 아니다.</figcaption></figure>
+        <div class="visual-readouts" id="state-read-1" aria-live="polite"></div>
+        <p class="visual-note" id="state-result-1"></p>
+      </div>
+    </section>
+    <section class="topic-example">
+      <header class="example-header"><h2 class="section-title">관측 관계와 개입 결론</h2><p class="lead">관측된 관계로 예측하는지 값을 바꾸는 개입을 묻는지에 따라 내릴 수 있는 결론의 범위가 달라진다.</p></header>
+      <div class="visual-lab">
+        <div class="visual-controls visual-controls--single"><div class="control-field"><label for="state-2">질문의 종류</label><select id="state-2"><option value="0">관측된 관계 예측</option><option value="1">값을 바꾸는 개입</option></select></div></div>
+        <figure class="visual-figure"><div class="visual-frame"><svg id="state-plot-2" class="topic-plot" viewBox="0 0 600 300" role="img" aria-labelledby="plot-title-2 plot-desc-2"><title id="plot-title-2">관측 관계와 개입 질문</title><desc id="plot-desc-2">공통 원인이 있는 관측 관계와 값을 직접 바꾸는 개입의 차이</desc></svg></div><figcaption class="visual-caption">U는 관측하지 못한 공통 원인의 예다. 관측 자료에서 X와 Y가 함께 변해도 X를 바꿀 때 Y가 어떻게 달라질지는 별도 가정이나 실험 없이 확정할 수 없다.</figcaption></figure>
+        <div class="visual-readouts" id="state-read-2" aria-live="polite"></div>
+        <p class="visual-note" id="state-result-2"></p>
+      </div>
+    </section>
+    <nav class="topic-pager" aria-label="주제 탐색"><a class="pager-link" href="../27. machine-learning-strategy/model-diagnosis.html" rel="prev">이전 · Model Diagnosis</a><a class="pager-link is-all" href="../index.html">전체</a></nav>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <span class="footer-course-code">BX3600087-140 / DS3600087-140 / AB3600087-140</span>
+    <address class="footer-contact" aria-label="강의자 연락처">
+      <span class="footer-contact-label">Contact:</span>
+      <span class="footer-contact-name">YongKyung Oh</span>
+      <span class="footer-contact-email">(<a class="footer-email" href="mailto:yongkyung.oh@pusan.ac.kr">yongkyung.oh@pusan.ac.kr</a>)</span>
+    </address>
+  </div>
+</footer>
+<script>
+(function () {
+  var states = [[["두 집단을 고르게 수집", "두 집단의 오류를 비슷한 자료량에서 평가한다."], ["한 집단이 부족함", "이 예시에서는 표본이 적은 집단의 오류 추정치가 높고 불확실성도 크다. 표본 수만으로 실제 오류율의 증가를 단정할 수는 없다."]], [["관측된 관계 예측", "현재 자료에서 결과가 자주 나타나는 조건을 예측할 수 있다."], ["값을 바꾸는 개입", "관측 관계만으로 개입의 원인 효과를 확정할 수 없다."]]];
+  var blue="#005baa",green="#00a651",ink="#1f2d3d",red="#b3261e";
+  function frame(){return '<rect x="55" y="35" width="490" height="225" rx="12" fill="#f5f8fb"/>';}
+  function drawGroups(index){
+    var svg=document.getElementById("state-plot-1"),counts=index===0?[10,10]:[16,4],html='<title id="plot-title-1">집단별 자료량과 오류</title><desc id="plot-desc-1">원과 오분류 표시의 수로 집단별 오류율을 계산한다</desc>'+frame()+'<text x="90" y="70" fill="'+blue+'" font-size="14" font-weight="700">집단 A</text><text x="345" y="70" fill="'+green+'" font-size="14" font-weight="700">집단 B</text>';
+    counts.forEach(function(c,g){for(var i=0;i<c;i++){html+='<circle cx="'+(105+g*255+(i%8)*24)+'" cy="'+(98+Math.floor(i/8)*28)+'" r="9" fill="'+(g?green:blue)+'"/>';}});
+    var mistakes=index===0?[2,2]:[3,2],err=counts.map(function(n,g){return mistakes[g]/n;}),unc=index===0?[40,40]:[30,70];
+    err.forEach(function(e,g){var x=155+g*255,y=235-e*180;html+='<line x1="'+x+'" y1="'+(y-unc[g]/2)+'" x2="'+x+'" y2="'+(y+unc[g]/2)+'" stroke="'+(g?green:blue)+'" stroke-width="5"/><circle cx="'+x+'" cy="'+y+'" r="10" fill="'+(g?green:blue)+'" stroke="#fff" stroke-width="2"/><text x="'+(x+18)+'" y="'+(y+5)+'" fill="'+ink+'" font-size="13">오류 '+(e*100).toFixed(1)+'%</text>';});
+    counts.forEach(function(n,g){for(var i=0;i<mistakes[g];i++){var x=105+g*255+(i%8)*24,y=98+Math.floor(i/8)*28;html+='<path d="M'+(x-4)+' '+(y-4)+'l8 8m0-8l-8 8" fill="none" stroke="#fff" stroke-width="2"/>';}});
+    html+='<text x="75" y="278" fill="#5c6c7c" font-size="13">집단별 오류와 불확실성</text>';svg.innerHTML=html;
+  }
+  function node(x,y,label,color){return '<circle cx="'+x+'" cy="'+y+'" r="30" fill="'+color+'"/><text x="'+x+'" y="'+(y+6)+'" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">'+label+'</text>';}
+  function drawCausal(index){
+    var svg=document.getElementById("state-plot-2"),html='<title id="plot-title-2">관측 관계와 개입 질문</title><desc id="plot-desc-2">공통 원인과 개입을 구별하는 도식</desc>'+frame()+'<defs><marker id="cause-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="'+ink+'"/></marker><marker id="do-arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0 0 L14 7 L0 14 Z" fill="'+red+'"/></marker></defs>';
+    html+=node(300,72,'U','#5c6c7c')+node(170,200,'X',blue)+node(430,200,'Y',green);
+    html+='<line x1="280" y1="95" x2="192" y2="174" stroke="'+ink+'" stroke-width="4" marker-end="url(#cause-arrow)"/><line x1="320" y1="95" x2="408" y2="174" stroke="'+ink+'" stroke-width="4" marker-end="url(#cause-arrow)"/>';
+    if(index===0){html+='<line x1="205" y1="200" x2="395" y2="200" stroke="'+red+'" stroke-width="4" stroke-dasharray="8 6"/><text x="252" y="190" fill="'+red+'" font-size="14" font-weight="700">함께 변함</text>';}else{html+='<path d="M82 200 H136" stroke="'+red+'" stroke-width="4" marker-end="url(#do-arrow)"/><line x1="260" y1="84" x2="283" y2="106" stroke="'+red+'" stroke-width="5"/><line x1="283" y1="84" x2="260" y2="106" stroke="'+red+'" stroke-width="5"/><path d="M205 200 H395" stroke="'+red+'" stroke-width="4" stroke-dasharray="8 6"/><text x="285" y="188" fill="'+red+'" font-size="22" font-weight="700">?</text><text x="104" y="186" fill="'+red+'" font-size="14" font-weight="700" text-anchor="middle">개입</text>';}
+    svg.innerHTML=html;
+  }
+  function readout(label, value) {
+    return '<div class="visual-readout"><span class="visual-readout-label">' + label + '</span><strong class="visual-readout-value">' + value + '</strong></div>';
+  }
+  states.forEach(function (options, i) {
+    var n = i + 1;
+    var select = document.getElementById("state-" + n);
+    function render() {
+      var index = Number(select.value);
+      var state = options[index];
+      if(n===1){
+        drawGroups(index);
+        var counts=index===0?[10,10]:[16,4],wrong=index===0?[2,2]:[3,2];
+        document.getElementById("state-read-1").innerHTML=readout("집단 A",wrong[0]+" / "+counts[0]+" 오분류 ("+(100*wrong[0]/counts[0]).toFixed(1)+"%)")+readout("집단 B",wrong[1]+" / "+counts[1]+" 오분류 ("+(100*wrong[1]/counts[1]).toFixed(1)+"%)");
+        document.getElementById("state-result-1").textContent=index===0?"두 집단 모두 10개 중 2개를 틀려 오류율은 20%다. 같은 오류율이어도 적은 평가 표본으로 실제 성능을 확정할 수는 없다.":"이 예시에서 집단 A는 16개 중 3개, 집단 B는 4개 중 2개를 틀렸다. B는 한 관측만 달라져도 오류율이 25%p 달라진다. 표본 수만으로 실제 오류율의 증가를 단정할 수는 없다.";
+        return;
+      }else{drawCausal(index);}
+      document.getElementById("state-read-" + n).innerHTML = readout("선택한 조건", state[0]) + readout("선택지", (index + 1) + " / " + options.length);
+      document.getElementById("state-result-" + n).textContent = state[1];
+    }
+    select.addEventListener("change", render);
+    render();
+  });
+}());
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="light">
+  <title>Reliable ML Workflow | Machine Learning | Pusan National University</title><meta name="description" content="Keep data splitting, preprocessing, model selection, and final evaluation separate in a reliable machine learning workflow."><link rel="canonical" href="https://scientific-inference-lab.github.io/machine-learning/27.%20machine-learning-strategy/reliable-ml-workflow.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Machine Learning"><meta property="og:title" content="Reliable ML Workflow | Machine Learning | Pusan National University"><meta property="og:description" content="Keep data splitting, preprocessing, model selection, and final evaluation separate in a reliable machine learning workflow."><meta property="og:url" content="https://scientific-inference-lab.github.io/machine-learning/27.%20machine-learning-strategy/reliable-ml-workflow.html"><meta name="twitter:card" content="summary"><meta property="og:locale" content="ko_KR"><link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/pnu-theme.css">
+  <link rel="stylesheet" href="../assets/topic-visual-shell.css"><script src="../assets/topic-visual-shell.js" defer></script>
+<script data-analytics="ga4">if (location.hostname === "scientific-inference-lab.github.io") {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', "G-H8EZQ381WH", { content_group: "machine-learning", page_type: "topic" });
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-H8EZQ381WH';
+  document.head.appendChild(tag);
+}</script>
+</head>
+<body class="visual-topic">
+  <a class="skip-link" href="#main-content">본문으로 이동</a>
+  <header class="site-header"><div class="container header-inner"><a class="brand" href="../index.html" aria-label="기계학습개론 전체 주제"><img class="brand-signature" src="../assets/logo/pnu_signature.png" alt="부산대학교" width="154" height="39"><span class="brand-text">기계학습개론</span></a><div class="header-actions"><nav class="course-nav" aria-label="강의 자료"><a class="nav-tag lecture-pdf-link" href="../lecture/27.%20Machine%20Learning%20Strategy.pdf" aria-label="Machine Learning Strategy 강의 PDF">Machine Learning Strategy</a></nav><a class="lab-site-link" href="https://scientific-inference-lab.github.io/">Scientific Inference Lab</a></div></div></header>
+  <section class="hero topic-hero"><div class="container"><h1 class="page-title">Reliable ML Workflow</h1><hr class="accent-rule"><p class="page-subtitle">신뢰할 수 있는 기계학습 절차는 자료 분리, 전처리, 모델 선택, 최종 평가의 경계를 지킨다.</p></div></section>
+  <main id="main-content" class="page-body container">
+    <section class="topic-summary" aria-label="핵심 개념"><div class="summary-grid"><article class="summary-card"><strong>전처리와 분할 순서</strong><span>전처리를 분할 전 전체 자료로 적합하면 검증 자료의 정보가 전처리 규칙에 들어가 데이터 누수가 생긴다.</span></article><article class="summary-card"><strong>안쪽과 바깥쪽 선택</strong><span>후보는 안쪽 교차검증으로 고르고 그 선택 절차의 성능은 바깥쪽 자료로 재야 고르는 자료와 보고하는 자료가 겹치지 않는다.</span></article></div></section>
+    <section class="topic-example">
+      <header class="example-header"><h2 class="section-title">전처리와 분할 순서</h2><p class="lead">전처리를 분할 전에 전체 자료로 적합하는지, 분할 뒤 학습 자료로 적합하는지에 따라 데이터 누수가 생기는지가 갈린다.</p></header>
+      <div class="visual-lab">
+        <div class="visual-controls visual-controls--single"><div class="control-field"><label for="state-1">처리 순서</label><select id="state-1"><option value="0">분할 뒤 전처리 적합</option><option value="1">전체 전처리 뒤 분할</option></select></div></div>
+        <figure class="visual-figure"><div class="visual-frame"><svg id="state-plot-1" class="topic-plot" viewBox="0 0 600 300" role="img" aria-labelledby="plot-title-1 plot-desc-1"><title id="plot-title-1">전처리와 자료 분할의 순서</title><desc id="plot-desc-1">학습 자료 안에서 전처리를 적합하는 절차와 전체 자료에 먼저 적합하는 데이터 누수 절차</desc></svg></div><figcaption class="visual-caption">상자는 처리 단계, 화살표는 정보의 흐름이다. 빨간 화살표는 검증 자료의 정보가 전처리 규칙으로 들어가는 데이터 누수를 표시한다.</figcaption></figure>
+        <div class="visual-readouts" id="state-read-1" aria-live="polite"></div>
+        <p class="visual-note" id="state-result-1"></p>
+      </div>
+    </section>
+    <section class="topic-example">
+      <header class="example-header"><h2 class="section-title">안쪽 교차검증은 선택, 바깥쪽은 평가</h2><p class="lead">안쪽에서 고르고 바깥쪽에서 평가하는지, 한 교차검증으로 고르고 보고하는지에 따라 평가 대상과 점수가 달라진다.</p></header>
+      <div class="visual-lab">
+        <div class="visual-controls visual-controls--single"><div class="control-field"><label for="state-2">선택 절차</label><select id="state-2"><option value="0">안쪽 선택, 바깥쪽 평가</option><option value="1">한 교차검증으로 선택과 보고</option></select></div></div>
+        <figure class="visual-figure"><div class="visual-frame"><svg id="state-plot-2" class="topic-plot" viewBox="0 0 600 300" role="img" aria-labelledby="plot-title-2 plot-desc-2"><title id="plot-title-2">중첩 교차검증의 선택과 평가</title><desc id="plot-desc-2">안쪽 교차검증에서 후보를 고르고 바깥쪽 자료에서 선택 절차를 평가하는 구조</desc></svg></div><figcaption class="visual-caption">초록 영역은 후보 선택에 쓰는 자료, 파란 테두리는 바깥 평가를 나타낸다. 각 바깥 분할의 평가용 자료는 그 분할에서 후보를 고를 때 쓰지 않는다. 같은 자료로 고르고 보고하면 두 역할이 겹친다.</figcaption></figure>
+        <div class="visual-readouts" id="state-read-2" aria-live="polite"></div>
+        <p class="visual-note" id="state-result-2"></p>
+      </div>
+    </section>
+    <nav class="topic-pager" aria-label="주제 탐색"><a class="pager-link" href="../26. gradient-boosting/histogram-binning.html" rel="prev">이전 · Histogram Binning</a><a class="pager-link is-all" href="../index.html">전체</a><a class="pager-link" href="../27. machine-learning-strategy/model-diagnosis.html" rel="next">다음 · Model Diagnosis</a></nav>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <span class="footer-course-code">BX3600087-140 / DS3600087-140 / AB3600087-140</span>
+    <address class="footer-contact" aria-label="강의자 연락처">
+      <span class="footer-contact-label">Contact:</span>
+      <span class="footer-contact-name">YongKyung Oh</span>
+      <span class="footer-contact-email">(<a class="footer-email" href="mailto:yongkyung.oh@pusan.ac.kr">yongkyung.oh@pusan.ac.kr</a>)</span>
+    </address>
+  </div>
+</footer>
+<script>
+(function () {
+  var states = [[["분할 뒤 전처리 적합", "각 학습 fold에서 전처리 규칙을 새로 적합한다."], ["전체 전처리 뒤 분할", "검증 fold의 정보가 변환 규칙에 들어간다."]], [["안쪽 선택, 바깥쪽 평가", "선택 절차 전체의 일반화 성능을 바깥쪽에서 잰다."], ["한 교차검증으로 선택과 보고", "후보를 고른 점수를 그대로 보고해 낙관적일 수 있다."]]];
+  var blue="#005baa",green="#00a651",ink="#1f2d3d",red="#b3261e";
+  function replaceDrawing(svg,html){var title=svg.querySelector('title'),desc=svg.querySelector('desc');svg.innerHTML=html;if(desc){svg.insertBefore(desc,svg.firstChild);}if(title){svg.insertBefore(title,svg.firstChild);}}
+  function frame(){return '<rect x="55" y="35" width="490" height="225" rx="12" fill="#f5f8fb"/>';}
+  function box(x,y,w,label,color){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="58" rx="8" fill="#fff" stroke="'+color+'" stroke-width="3"/><text x="'+(x+w/2)+'" y="'+(y+35)+'" fill="'+ink+'" font-size="14" font-weight="700" text-anchor="middle">'+label+'</text>';}
+  function arrow(x1,y1,x2,y2,color,id){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="4" marker-end="url(#'+id+')"/>';}
+  function defs(){return '<defs><marker id="flow-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="'+ink+'"/></marker><marker id="leak-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="'+red+'"/></marker></defs>';}
+  function drawOrder(index){
+    var svg=document.getElementById("state-plot-1"),html=frame()+defs();
+    if(index===0){html+=box(75,80,120,'전체 자료',blue)+box(240,55,120,'학습',green)+box(240,155,120,'검증',blue)+box(405,55,120,'전처리 적합',green);html+=arrow(195,109,240,84,ink,'flow-arrow')+arrow(195,109,240,184,ink,'flow-arrow')+arrow(360,84,405,84,ink,'flow-arrow')+arrow(405,113,360,155,ink,'flow-arrow')+'<text x="383" y="190" fill="'+ink+'" font-size="13">학습한 규칙만 적용</text>';}else{html+=box(75,105,120,'전체 자료',blue)+box(240,105,120,'전처리 적합',red)+box(405,55,120,'학습',green)+box(405,155,120,'검증',blue);html+=arrow(195,134,240,134,red,'leak-arrow')+arrow(360,134,405,84,ink,'flow-arrow')+arrow(360,134,405,184,ink,'flow-arrow')+'<text x="225" y="210" fill="'+red+'" font-size="14" font-weight="700">검증 정보가 규칙에 포함됨</text>';}
+    replaceDrawing(svg,html);
+  }
+  function drawNested(index){
+    var svg=document.getElementById("state-plot-2"),html=frame();
+    if(index===0){html+='<rect x="85" y="70" width="430" height="150" rx="12" fill="#d7e0e8" stroke="'+blue+'" stroke-width="4"/><text x="100" y="98" fill="'+blue+'" font-size="15" font-weight="700">바깥쪽: 선택 절차 평가</text><rect x="145" y="115" width="310" height="76" rx="10" fill="#f5f8fb" stroke="'+green+'" stroke-width="4"/><text x="300" y="145" text-anchor="middle" fill="'+green+'" font-size="15" font-weight="700">안쪽: 후보 선택</text><text x="300" y="172" text-anchor="middle" fill="'+ink+'" font-size="13">바깥 학습 자료만 다시 나눔</text><text x="100" y="244" fill="'+ink+'" font-size="13">바깥 검증 자료는 후보 선택에 쓰지 않음</text>';}else{html+='<rect x="105" y="72" width="390" height="145" rx="12" fill="#fdf3f2" stroke="'+red+'" stroke-width="4"/><text x="300" y="112" text-anchor="middle" fill="'+red+'" font-size="16" font-weight="700">하나의 교차검증 점수</text><rect x="145" y="135" width="135" height="48" rx="8" fill="#fff" stroke="'+green+'" stroke-width="3"/><rect x="320" y="135" width="135" height="48" rx="8" fill="#fff" stroke="'+blue+'" stroke-width="3"/><text x="212" y="165" text-anchor="middle" fill="'+ink+'" font-size="14">후보 선택</text><text x="387" y="165" text-anchor="middle" fill="'+ink+'" font-size="14">성능 보고</text><path d="M280 159 H320" stroke="'+red+'" stroke-width="5"/><text x="175" y="247" fill="'+red+'" font-size="14" font-weight="700">선택에 쓴 점수를 그대로 보고</text>';}
+    replaceDrawing(svg,html);
+  }
+  function readout(label, value) {
+    return '<div class="visual-readout"><span class="visual-readout-label">' + label + '</span><strong class="visual-readout-value">' + value + '</strong></div>';
+  }
+  states.forEach(function (options, i) {
+    var n = i + 1;
+    var select = document.getElementById("state-" + n);
+    function render() {
+      var index = Number(select.value);
+      var state = options[index];
+      if(n===1){drawOrder(index);}else{drawNested(index);}
+      document.getElementById("state-read-" + n).innerHTML = readout("선택한 조건", state[0]) + readout("선택지", (index + 1) + " / " + options.length);
+      document.getElementById("state-result-" + n).textContent = state[1];
+    }
+    select.addEventListener("change", render);
+    render();
+  });
+}());
+</script>
+</body>
+</html>

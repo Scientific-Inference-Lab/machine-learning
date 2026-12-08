@@ -69,6 +69,9 @@
   <url><loc>https://scientific-inference-lab.github.io/machine-learning/26.%20gradient-boosting/learning-rate-and-trees.html</loc></url>
   <url><loc>https://scientific-inference-lab.github.io/machine-learning/26.%20gradient-boosting/log-odds-update.html</loc></url>
   <url><loc>https://scientific-inference-lab.github.io/machine-learning/26.%20gradient-boosting/residual-fitting.html</loc></url>
+  <url><loc>https://scientific-inference-lab.github.io/machine-learning/27.%20machine-learning-strategy/model-diagnosis.html</loc></url>
+  <url><loc>https://scientific-inference-lab.github.io/machine-learning/27.%20machine-learning-strategy/prediction-limits.html</loc></url>
+  <url><loc>https://scientific-inference-lab.github.io/machine-learning/27.%20machine-learning-strategy/reliable-ml-workflow.html</loc></url>
   <url><loc>https://scientific-inference-lab.github.io/machine-learning/lecture/00.%20Course%20Goals%20and%20Structure.pdf</loc></url>
   <url><loc>https://scientific-inference-lab.github.io/machine-learning/lecture/00.%20Intro.pdf</loc></url>
   <url><loc>https://scientific-inference-lab.github.io/machine-learning/lecture/01.%20Definition%20and%20Types%20of%20Learning.pdf</loc></url>
@@ -117,6 +120,7 @@
   <url><loc>https://scientific-inference-lab.github.io/machine-learning/lecture/24.%20Structure%20Without%20Answers.pdf</loc></url>
   <url><loc>https://scientific-inference-lab.github.io/machine-learning/lecture/25.%20Ensemble%20Methods.pdf</loc></url>
   <url><loc>https://scientific-inference-lab.github.io/machine-learning/lecture/26.%20Gradient%20Boosting.pdf</loc></url>
+  <url><loc>https://scientific-inference-lab.github.io/machine-learning/lecture/27.%20Machine%20Learning%20Strategy.pdf</loc></url>
   <url><loc>https://scientific-inference-lab.github.io/machine-learning/practice/backpropagation.html</loc></url>
   <url><loc>https://scientific-inference-lab.github.io/machine-learning/practice/clustering-and-principal-components.html</loc></url>
   <url><loc>https://scientific-inference-lab.github.io/machine-learning/practice/cross-validation.html</loc></url>
@@ -135,6 +139,7 @@
   <url><loc>https://scientific-inference-lab.github.io/machine-learning/practice/linear-separability.html</loc></url>
   <url><loc>https://scientific-inference-lab.github.io/machine-learning/practice/logistic-regression.html</loc></url>
   <url><loc>https://scientific-inference-lab.github.io/machine-learning/practice/maximum-likelihood.html</loc></url>
+  <url><loc>https://scientific-inference-lab.github.io/machine-learning/practice/ml-strategy.html</loc></url>
   <url><loc>https://scientific-inference-lab.github.io/machine-learning/practice/multilayer-perceptrons.html</loc></url>
   <url><loc>https://scientific-inference-lab.github.io/machine-learning/practice/naive-bayes.html</loc></url>
   <url><loc>https://scientific-inference-lab.github.io/machine-learning/practice/nearest-neighbors-and-support-vectors.html</loc></url>

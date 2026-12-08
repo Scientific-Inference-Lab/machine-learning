@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="light">
+  <title>Model Diagnosis | Machine Learning | Pusan National University</title><meta name="description" content="Use a baseline model and learning curves to diagnose errors and choose the next experiment."><link rel="canonical" href="https://scientific-inference-lab.github.io/machine-learning/27.%20machine-learning-strategy/model-diagnosis.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Machine Learning"><meta property="og:title" content="Model Diagnosis | Machine Learning | Pusan National University"><meta property="og:description" content="Use a baseline model and learning curves to diagnose errors and choose the next experiment."><meta property="og:url" content="https://scientific-inference-lab.github.io/machine-learning/27.%20machine-learning-strategy/model-diagnosis.html"><meta name="twitter:card" content="summary"><meta property="og:locale" content="ko_KR"><link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/pnu-theme.css">
+  <link rel="stylesheet" href="../assets/topic-visual-shell.css"><script src="../assets/topic-visual-shell.js" defer></script>
+<script data-analytics="ga4">if (location.hostname === "scientific-inference-lab.github.io") {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', "G-H8EZQ381WH", { content_group: "machine-learning", page_type: "topic" });
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-H8EZQ381WH';
+  document.head.appendChild(tag);
+}</script>
+</head>
+<body class="visual-topic">
+  <a class="skip-link" href="#main-content">본문으로 이동</a>
+  <header class="site-header"><div class="container header-inner"><a class="brand" href="../index.html" aria-label="기계학습개론 전체 주제"><img class="brand-signature" src="../assets/logo/pnu_signature.png" alt="부산대학교" width="154" height="39"><span class="brand-text">기계학습개론</span></a><div class="header-actions"><nav class="course-nav" aria-label="강의 자료"><a class="nav-tag lecture-pdf-link" href="../lecture/27.%20Machine%20Learning%20Strategy.pdf" aria-label="Machine Learning Strategy 강의 PDF">Machine Learning Strategy</a></nav><a class="lab-site-link" href="https://scientific-inference-lab.github.io/">Scientific Inference Lab</a></div></div></header>
+  <section class="hero topic-hero"><div class="container"><h1 class="page-title">Model Diagnosis</h1><hr class="accent-rule"><p class="page-subtitle">모델 진단은 기준모델과 학습 곡선을 이용해 오차의 원인과 다음 실험을 정한다.</p></div></section>
+  <main id="main-content" class="page-body container">
+    <section class="topic-summary" aria-label="핵심 개념"><div class="summary-grid"><article class="summary-card"><strong>기준모델과 개선 폭</strong><span>개선 폭은 같은 검증 자료에서 후보 모델 점수가 기준모델 점수보다 높은 정도라 기준에 따라 달라진다.</span></article><article class="summary-card"><strong>자료량과 학습 곡선</strong><span>학습 곡선은 학습 자료량에 따른 학습 점수와 검증 점수이며 두 점수의 간격이 다음 실험을 고르는 근거가 된다.</span></article></div></section>
+    <section class="topic-example">
+      <header class="example-header"><h2 class="section-title">기준모델과 개선 폭</h2><p class="lead">같은 검증 자료에서 후보 모델 점수와 기준모델 점수의 차이가 개선 폭이다. 어떤 기준모델과 비교하느냐에 따라 같은 후보의 개선 폭도 달라진다.</p></header>
+      <div class="visual-lab">
+        <div class="visual-controls visual-controls--single"><div class="control-field"><label for="state-1">기준모델</label><select id="state-1"><option value="0">최빈 범주 기준</option><option value="1">강한 선형 기준</option></select></div></div>
+        <figure class="visual-figure"><div class="visual-frame"><svg id="state-plot-1" class="topic-plot" viewBox="0 0 600 300" role="img" aria-labelledby="plot-title-1 plot-desc-1"><title id="plot-title-1">기준모델과 후보 모델의 점수</title><desc id="plot-desc-1">선택한 기준모델과 후보 모델의 검증 점수 차이</desc></svg></div><figcaption class="visual-caption">같은 후보 모델도 무엇을 기준으로 삼는지에 따라 개선 폭이 달라진다. 막대 끝의 수치는 같은 검증 자료에서 얻은 예시 점수다.</figcaption></figure>
+        <div class="visual-readouts" id="state-read-1" aria-live="polite"></div>
+        <p class="visual-note" id="state-result-1"></p>
+      </div>
+    </section>
+    <section class="topic-example">
+      <header class="example-header"><h2 class="section-title">자료량과 학습 곡선</h2><p class="lead">학습 자료량마다 학습 점수와 검증 점수의 간격이 다르고, 다음 실험 판단도 달라진다.</p></header>
+      <div class="visual-lab">
+        <div class="visual-controls visual-controls--single"><div class="control-field"><label for="state-2">학습 자료량</label><select id="state-2"><option value="0">적은 자료</option><option value="1">많은 자료</option></select></div></div>
+        <figure class="visual-figure"><div class="visual-frame"><svg id="state-plot-2" class="topic-plot" viewBox="0 0 600 300" role="img" aria-labelledby="plot-title-2 plot-desc-2"><title id="plot-title-2">자료량에 따른 학습 곡선</title><desc id="plot-desc-2">학습 관측 수에 따른 학습 점수와 검증 점수의 차이</desc></svg></div><figcaption class="visual-caption">파란 실선은 학습 점수, 초록 점선은 검증 점수다. 세로선은 선택한 자료량이며 두 점 사이의 간격을 함께 읽는다. 값은 강의의 Heart 자료 학습 곡선이고 세로축은 0.75부터 표시했다.</figcaption></figure>
+        <div class="visual-readouts" id="state-read-2" aria-live="polite"></div>
+        <p class="visual-note" id="state-result-2"></p>
+      </div>
+    </section>
+    <nav class="topic-pager" aria-label="주제 탐색"><a class="pager-link" href="../27. machine-learning-strategy/reliable-ml-workflow.html" rel="prev">이전 · Reliable ML Workflow</a><a class="pager-link is-all" href="../index.html">전체</a><a class="pager-link" href="../27. machine-learning-strategy/prediction-limits.html" rel="next">다음 · Prediction Limits</a></nav>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <span class="footer-course-code">BX3600087-140 / DS3600087-140 / AB3600087-140</span>
+    <address class="footer-contact" aria-label="강의자 연락처">
+      <span class="footer-contact-label">Contact:</span>
+      <span class="footer-contact-name">YongKyung Oh</span>
+      <span class="footer-contact-email">(<a class="footer-email" href="mailto:yongkyung.oh@pusan.ac.kr">yongkyung.oh@pusan.ac.kr</a>)</span>
+    </address>
+  </div>
+</footer>
+<script>
+(function () {
+  var states = [[["최빈 범주 기준", "후보 모델이 단순 빈도 예측보다 얼마나 나은지 드러난다."], ["강한 선형 기준", "복잡한 모델의 추가 개선 폭이 작게 나타날 수 있다."]], [["적은 자료", "학습 점수와 검증 점수의 차이가 크다."], ["많은 자료", "두 점수의 차이가 줄어든다."]]];
+  var blue="#005baa",green="#00a651",ink="#1f2d3d";
+  function frame(){return '<rect x="55" y="35" width="490" height="225" rx="12" fill="#f5f8fb"/>';}
+  function drawBaseline(index){
+    var svg=document.getElementById("state-plot-1"),base=index===0?0.60:0.80,candidate=0.84,scale=430;
+    var html=frame()+'<text x="75" y="82" fill="'+ink+'" font-size="14" font-weight="700">기준모델</text><rect x="75" y="98" width="'+(scale*base)+'" height="38" rx="6" fill="#5c6c7c"/><text x="'+(87+scale*base)+'" y="124" fill="'+ink+'" font-size="14" font-weight="700">'+base.toFixed(2)+'</text><text x="75" y="177" fill="'+ink+'" font-size="14" font-weight="700">후보 모델</text><rect x="75" y="193" width="'+(scale*candidate)+'" height="38" rx="6" fill="'+blue+'"/><text x="'+(87+scale*candidate)+'" y="219" fill="'+ink+'" font-size="14" font-weight="700">0.84</text><path d="M'+(75+scale*base)+' 157 H'+(75+scale*candidate)+'" stroke="'+green+'" stroke-width="5"/><text x="'+(87+scale*candidate)+'" y="162" fill="'+green+'" font-size="15" font-weight="700">+'+(candidate-base).toFixed(2)+'</text>';
+    svg.innerHTML=html;
+  }
+  function drawCurve(index){
+    var svg=document.getElementById("state-plot-2"),xs=[115,235,355,475],ns=[60,121,181,242],train=[0.916,0.871,0.867,0.859],valid=[0.794,0.844,0.851,0.837],ys=function(v){return 245-(v-0.75)*900;},sel=index===0?0:3;
+    var path=function(vals){return vals.map(function(v,i){return (i?'L':'M')+xs[i]+' '+ys(v);}).join(' ');};
+    var html=frame()+'<line x1="85" y1="245" x2="510" y2="245" stroke="#5c6c7c" stroke-width="2"/><line x1="85" y1="55" x2="85" y2="245" stroke="#5c6c7c" stroke-width="2"/><path d="'+path(train)+'" fill="none" stroke="'+blue+'" stroke-width="4"/><path d="'+path(valid)+'" fill="none" stroke="'+green+'" stroke-width="4" stroke-dasharray="8 6"/><line x1="'+xs[sel]+'" y1="48" x2="'+xs[sel]+'" y2="245" stroke="'+ink+'" stroke-width="2" stroke-dasharray="5 5"/>';
+    train.forEach(function(v,i){html+='<circle cx="'+xs[i]+'" cy="'+ys(v)+'" r="7" fill="'+blue+'"/>';});valid.forEach(function(v,i){html+='<circle cx="'+xs[i]+'" cy="'+ys(v)+'" r="7" fill="'+green+'"/>';});
+    html+='<text x="150" y="62" fill="'+blue+'" font-size="14" font-weight="700">학습</text><text x="200" y="62" fill="'+green+'" font-size="14" font-weight="700">검증</text>';
+    ns.forEach(function(n,i){html+='<text x="'+xs[i]+'" y="264" text-anchor="middle" fill="'+(i===sel?ink:'#5c6c7c')+'" font-size="13"'+(i===sel?' font-weight="700"':'')+'>'+n+'</text>';});
+    html+='<text x="300" y="288" text-anchor="middle" fill="#5c6c7c" font-size="13">학습 관측 수</text>';
+    svg.innerHTML=html;
+  }
+  function readout(label, value) {
+    return '<div class="visual-readout"><span class="visual-readout-label">' + label + '</span><strong class="visual-readout-value">' + value + '</strong></div>';
+  }
+  states.forEach(function (options, i) {
+    var n = i + 1;
+    var select = document.getElementById("state-" + n);
+    function render() {
+      var index = Number(select.value);
+      var state = options[index];
+      if(n===1){drawBaseline(index);}else{drawCurve(index);}
+      document.getElementById("state-read-" + n).innerHTML = readout("선택한 조건", state[0]) + readout("선택지", (index + 1) + " / " + options.length);
+      document.getElementById("state-result-" + n).textContent = state[1];
+    }
+    select.addEventListener("change", render);
+    render();
+  });
+}());
+</script>
+</body>
+</html>
